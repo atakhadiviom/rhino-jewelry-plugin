@@ -13,7 +13,11 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Windows, so the same run can also make the Setup .exe.
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@v4
 
@@ -37,7 +41,15 @@ jobs:
           fi
 
       - name: Package (.yak and .zip)
-        run: python3 tools/package.py src/RhinoJewelry/bin/Release/net7.0 "${{ steps.version.outputs.version }}" dist
+        run: python tools/package.py src/RhinoJewelry/bin/Release/net7.0 "${{ steps.version.outputs.version }}" dist
+
+      - name: Build the Windows installer (.exe)
+        run: |
+          export MSYS_NO_PATHCONV=1
+          ISCC="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
+          if [ ! -f "$ISCC" ]; then choco install innosetup -y --no-progress; fi
+          "$ISCC" "/DAppVer=${{ steps.version.outputs.version }}" "/DStageDir=$(cygpath -w "$PWD/dist/stage")" "/DOutDir=$(cygpath -w "$PWD/dist")" "$(cygpath -w "$PWD/installer/RhinoJewelryTools.iss")"
+          rm -rf dist/stage
 
       - uses: actions/upload-artifact@v4
         with:
@@ -49,4 +61,3 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: dist/*
-          generate_release_notes: true

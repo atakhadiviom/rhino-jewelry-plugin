@@ -38,6 +38,17 @@ with zipfile.ZipFile(yak, "w", zipfile.ZIP_DEFLATED) as z:
         if os.path.isfile(p):
             z.write(p, f)
 
+# Unpacked copy of the package for the Windows installer, laid out the way Rhino's package manager installs it.
+stage = os.path.join(dist, "stage")
+os.makedirs(stage, exist_ok=True)
+with open(os.path.join(stage, "manifest.yml"), "w", newline="\n") as m:
+    m.write(manifest)
+for f in files:
+    p = os.path.join(build_dir, f)
+    if os.path.isfile(p):
+        with open(p, "rb") as src, open(os.path.join(stage, f), "wb") as dst:
+            dst.write(src.read())
+
 plain = os.path.join(dist, f"RhinoJewelry-{version}-rhino8.zip")
 with zipfile.ZipFile(plain, "w", zipfile.ZIP_DEFLATED) as z:
     z.write(rhp, "RhinoJewelry.rhp")

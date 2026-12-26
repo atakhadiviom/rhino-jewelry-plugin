@@ -11,18 +11,41 @@ list), but the code, names, icons and libraries here are this project's own.
 
 ## Install
 
-1. Download the latest build from the repository's **Releases** page (or from the Actions run's artifacts):
-   - `rhino-jewelry-tools-<version>-rh8_0-any.yak`, a Rhino package, or
-   - `RhinoJewelry-<version>-rhino8.zip`, which holds the plain `RhinoJewelry.rhp`.
-2. Install it one of these ways:
-   - **.rhp (simplest):** unzip, then drag `RhinoJewelry.rhp` onto an open Rhino 8 window. Or run `PluginManager`, choose
-     *Install…* and pick the file. On Windows, if Rhino refuses it, right-click the file, choose *Properties*, tick
-     *Unblock*, and try again.
-   - **.yak:** close Rhino and run
-     `"C:\Program Files\Rhino 8\System\Yak.exe" install path\to\rhino-jewelry-tools-<version>-rh8_0-any.yak`.
-3. Restart Rhino, set the model units to **millimetres**, and type `JwStudio` to open the tool panel and the build history.
+Download the files from the repository's **Releases** page. Each push to `main` also leaves the same files under
+**Actions**, in that run's *Artifacts*. Close Rhino before you install.
 
-Needs Rhino 8 running on .NET 7 or later, which is the default on Windows and Mac. If you switched Rhino to the
+### Option 1: Setup .exe (Windows, easiest)
+
+1. Download `RhinoJewelryTools-<version>-Setup.exe` and double-click it.
+2. Windows may show "Windows protected your PC", because the installer isn't code-signed yet. Choose **More info**,
+   then **Run anyway**.
+3. Click through the setup. It needs no administrator rights, and it removes any older version first.
+4. Start Rhino 8, set the model units to **millimetres**, and type `JwStudio` to open the tool panel and the build history.
+
+The installer puts the plugin in Rhino 8's own package folder for your Windows user
+(`%APPDATA%\McNeel\Rhinoceros\packages\8.0\rhino-jewelry-tools`), the same place Rhino's Package Manager uses, so
+Rhino loads it on every start. To remove it, use **Settings > Apps > Installed apps > Rhino Jewelry Tools > Uninstall**.
+
+### Option 2: Rhino package (.yak, Windows or Mac)
+
+Close Rhino, then run Rhino's package tool on the downloaded file. On Windows:
+
+```
+"C:\Program Files\Rhino 8\System\Yak.exe" install C:\path\to\rhino-jewelry-tools-<version>-rh8_0-any.yak
+```
+
+On a Mac the tool is at `/Applications/Rhino 8.app/Contents/Resources/bin/yak`. Start Rhino 8 and type `JwStudio`.
+
+### Option 3: Plain plugin file (.rhp)
+
+1. Unzip `RhinoJewelry-<version>-rhino8.zip`.
+2. Drag `RhinoJewelry.rhp` onto an open Rhino 8 window, or run `PluginManager`, choose **Install…** and pick the file.
+   On Windows, if Rhino refuses it, right-click the file, choose **Properties**, tick **Unblock**, and try again.
+3. Type `JwStudio`.
+
+Use only one option at a time, so Rhino doesn't load two copies.
+
+The plugin needs Rhino 8 running on .NET 7 or later, which is the default on Windows and Mac. If you switched Rhino to the
 .NET Framework runtime (`SetDotNetRuntime`), switch it back.
 
 ## What works today
@@ -51,6 +74,7 @@ rebuilt, so your edit is kept. *Relink* puts it back under its settings (and rep
 ## Known gaps in 0.1.0
 
 - Not yet run inside Rhino: panel layout, live preview and the history panel need a first hands-on check.
+- The Setup .exe is built by GitHub on Windows but hasn't been run on a PC with Rhino yet.
 - No viewport drag handles yet; values are typed or stepped in the builder panel.
 - Undo restores parts, but the build tree itself is not on Rhino's undo stack yet.
 - Only round stones in pavé; no stone relax or mixed sizes yet.
@@ -70,6 +94,7 @@ src/JewelCore/        Geometry and data logic with no Rhino dependency (sizes, c
 src/RhinoJewelry/     The Rhino 8 plugin: commands, build engine, panels, builder dialogs, icons
 tests/JewelCore.Tests xUnit tests for the core (run anywhere with the .NET 8 SDK)
 tools/                Packaging script and the icon generator
+installer/            Inno Setup script for the Windows Setup .exe
 ```
 
 Build and test with the .NET 8 SDK on any OS:
