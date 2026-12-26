@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Rhino 8 plugin (.rhp). Builds on Windows, macOS or Linux; runs inside Rhino 8 on .NET 7. -->
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>RhinoJewelry</RootNamespace>
+    <AssemblyName>RhinoJewelry</AssemblyName>
+    <TargetExt>.rhp</TargetExt>
+    <Version>0.1.0</Version>
+    <Title>Rhino Jewelry Tools</Title>
+    <Description>Parametric jewelry builders for Rhino 8: finger rails, shanks, gems, heads, pavé and cutters with an editable build history.</Description>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <!-- RhinoCommon ships net48 reference assemblies; McNeel's own templates use them for net7.0 too. -->
+    <NoWarn>$(NoWarn);NU1701;CA1416</NoWarn>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="RhinoCommon" Version="8.0.23304.9001" ExcludeAssets="runtime" />
+    <PackageReference Include="System.Drawing.Common" Version="7.0.0" ExcludeAssets="runtime" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The geometry core is compiled into the plugin so it ships as one .rhp with no side DLLs. -->
+    <Compile Include="..\JewelCore\**\*.cs" Exclude="..\JewelCore\obj\**;..\JewelCore\bin\**" LinkBase="Core" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\panel.ico" LogicalName="RhinoJewelry.Resources.panel.ico" />
+    <EmbeddedResource Include="Resources\history.ico" LogicalName="RhinoJewelry.Resources.history.ico" />
+  </ItemGroup>
+</Project>
