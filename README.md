@@ -80,7 +80,8 @@ dotnet build src/RhinoJewelry/RhinoJewelry.csproj -c Release
 python3 tools/package.py src/RhinoJewelry/bin/Release/net7.0 0.1.0 dist
 ```
 
-Pushing a tag such as `v0.1.1` makes GitHub Actions test, build, package and publish a release with the .yak and .zip.
+Every push to `main` is tested, built and packaged by GitHub Actions (files under the run's *Artifacts*). Publishing a
+release on GitHub with a tag such as `v0.1.1` runs the same build and attaches the .yak and .zip to that release.
 
 ## Licence
 
